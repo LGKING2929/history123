@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genghis Khan - The Conqueror</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood-red: #8B0000;
+            --crimson: #DC143C;
+            --white: #FFFFFF;
+            --cream: #FFF5F5;
+            --dark: #1a0000;
+            --gold: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--blood-red) 0%, var(--crimson) 50%, var(--blood-red) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            z-index: 2;
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.5),
+                0 0 40px rgba(212, 175, 55, 0.3),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.3), 0 10px 30px rgba(0, 0, 0, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.5), 0 10px 30px rgba(0, 0, 0, 0.5); }
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            opacity: 0.95;
+            margin-bottom: 15px;
+        }
+
+        .hero .years {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            font-weight: 600;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 3rem;
+            color: var(--white);
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(20px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-white {
+            background: var(--cream);
+            color: var(--blood-red);
+        }
+
+        .section-red {
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--blood-red) 100%);
+            color: var(--white);
+        }
+
+        .section-dark {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Typography */
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 60px;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 0.03em;
+        }
+
+        p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Early Life Section */
+        .early-life {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .early-life-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border: 12px solid var(--blood-red);
+            box-shadow: 
+                20px 20px 0 rgba(139, 0, 0, 0.3),
+                40px 40px 60px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s ease;
+        }
+
+        .early-life-image:hover {
+            transform: scale(1.02) rotate(-1deg);
+        }
+
+        .early-life-text h2 {
+            color: var(--crimson);
+            text-shadow: 2px 2px 4px rgba(139, 0, 0, 0.1);
+        }
+
+        /* Rise to Power */
+        .rise-section {
+            text-align: center;
+        }
+
+        .rise-section h2 {
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            margin-bottom: 80px;
+        }
+
+        .facts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .fact-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 50px 40px;
+            border-radius: 0;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .fact-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .fact-box:hover::before {
+            left: 100%;
+        }
+
+        .fact-box:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .fact-number {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            color: var(--gold);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .fact-box h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .fact-box p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+
+        /* Empire Map Section */
+        .empire-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .empire-section h2 {
+            color: var(--blood-red);
+            margin-bottom: 50px;
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .map-image {
+            width: 100%;
+            height: auto;
+            border: 15px solid var(--blood-red);
+            box-shadow: 
+                0 30px 80px rgba(139, 0, 0, 0.4),
+                inset 0 0 30px rgba(139, 0, 0, 0.1);
+        }
+
+        .map-caption {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-style: italic;
+            margin-top: 40px;
+            color: var(--blood-red);
+            max-width: 900px;
+            line-height: 1.9;
+            padding: 30px;
+            border-left: 6px solid var(--crimson);
+            background: rgba(220, 20, 60, 0.05);
+        }
+
+        /* Achievements Section */
+        .achievements-section {
+            background: var(--dark);
+            position: relative;
+        }
+
+        .achievements-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(220, 20, 60, 0.03) 2px,
+                    rgba(220, 20, 60, 0.03) 4px
+                );
+            pointer-events: none;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .statue-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 50%;
+            border: 15px solid var(--crimson);
+            box-shadow: 
+                0 0 60px rgba(220, 20, 60, 0.5),
+                0 30px 80px rgba(0, 0, 0, 0.6);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .achievements-list {
+            list-style: none;
+        }
+
+        .achievement-item {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            padding: 25px 0 25px 60px;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            padding-left: 80px;
+            color: var(--gold);
+        }
+
+        .achievement-item::before {
+            content: '⚔';
+            position: absolute;
+            left: 0;
+            font-size: 2.5rem;
+            color: var(--crimson);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover::before {
+            color: var(--gold);
+            transform: rotate(45deg);
+        }
+
+        /* Legacy Section */
+        .legacy-section {
+            background: linear-gradient(to bottom, var(--cream) 0%, var(--white) 100%);
+            text-align: center;
+        }
+
+        .legacy-section h2 {
+            color: var(--blood-red);
+            margin-bottom: 60px;
+        }
+
+        .monument-image {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            margin: 0 auto 60px;
+            border: 15px solid var(--blood-red);
+            box-shadow: 0 40px 100px rgba(139, 0, 0, 0.3);
+        }
+
+        .legacy-text {
+            max-width: 1000px;
+            margin: 0 auto;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            line-height: 2;
+            color: var(--dark);
+            padding: 60px;
+            background: rgba(220, 20, 60, 0.05);
+            border: 3px solid var(--crimson);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legacy-text::before,
+        .legacy-text::after {
+            content: '"';
+            font-family: 'Cinzel', serif;
+            font-size: 10rem;
+            color: var(--crimson);
+            opacity: 0.1;
+            position: absolute;
+            font-weight: 900;
+        }
+
+        .legacy-text::before {
+            top: -20px;
+            left: 20px;
+        }
+
+        .legacy-text::after {
+            bottom: -80px;
+            right: 20px;
+        }
+
+        /* Final Quote */
+        .quote-section {
+            background: var(--blood-red);
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .quote-box {
+            max-width: 1000px;
+            padding: 40px;
+        }
+
+        .quote-text {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-style: italic;
+            line-height: 1.6;
+            font-weight: 600;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .quote-author {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .early-life,
+            .achievements-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .early-life-image,
+            .statue-image {
+                height: 400px;
+            }
+
+            .legacy-text {
+                padding: 40px 30px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>GENGHIS KHAN</h1>
+            <div class="subtitle">THE GREAT CONQUEROR</div>
+            <div class="years">1162 — 1227</div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </div>
+
+    <!-- Early Life Section -->
+    <section class="section-white">
+        <div class="container">
+            <div class="early-life fade-in">
+                <div class="early-life-text">
+                    <h2>FROM HUMBLE BEGINNINGS</h2>
+                    <p>
+                        Born as <strong>Temüjin</strong> in the harsh wilderness of the Khentii Mountains around 1162, 
+                        the future conqueror faced unimaginable hardship from childhood. After his father's poisoning, 
+                        his family was cast out by their tribe, left to survive on the unforgiving Mongolian steppes.
+                    </p>
+                    <br><br>
+                    <p>
+                        Through cunning, determination, and an iron will, the abandoned boy would rise to unite 
+                        the fractured Mongol tribes and forge the greatest empire the world had ever seen. 
+                        His name would echo through the centuries as both conqueror and visionary.
+                    </p>
+                </div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/YuanEmperorAlbumGenghisPortrait.jpg/400px-YuanEmperorAlbumGenghisPortrait.jpg" alt="Portrait of Genghis Khan" class="early-life-image" onerror="this.onerror=null;this.style.background='linear-gradient(135deg,#8B0000,#1a0000)';this.removeAttribute('src')">
+            </div>
+        </div>
+    </section>
+
+    <!-- Rise to Power Section -->
+    <section class="section-red rise-section">
+        <div class="container fade-in">
+            <h2>THE RISE TO SUPREME POWER</h2>
+            <div class="facts-container">
+                <div class="fact-box">
+                    <div class="fact-number">01</div>
+                    <h3>Unification of Mongolia</h3>
+                    <p>
+                        In 1206, Temüjin united the warring Mongol tribes through military brilliance and 
+                        political genius. He was proclaimed <strong>Genghis Khan</strong> — "Universal Ruler" — 
+                        beginning an era of unprecedented conquest.
+                    </p>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-number">02</div>
+                    <h3>Revolutionary Military Tactics</h3>
+                    <p>
+                        His armies pioneered devastating cavalry tactics, superior intelligence networks, 
+                        and psychological warfare. The Mongol war machine became the most feared force 
+                        in the medieval world.
+                    </p>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-number">03</div>
+                    <h3>Meritocratic Leadership</h3>
+                    <p>
+                        Breaking with tradition, Genghis Khan promoted warriors based on merit and loyalty 
+                        rather than aristocratic birth — revolutionizing Mongol society and creating 
+                        unstoppable unity.
+                    </p>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-number">04</div>
+                    <h3>Strategic Vision</h3>
+                    <p>
+                        Through adaptive strategy, extensive spy networks, and brutal efficiency, 
+                        he conquered kingdoms from China to Persia, creating an empire that would 
+                        reshape world history.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empire Map Section -->
+    <section class="section-white empire-section">
+        <div class="container fade-in">
+            <h2>THE MONGOL EMPIRE</h2>
+            <div class="map-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Mongol_Empire_map.gif/800px-Mongol_Empire_map.gif" alt="Map of the Mongol Empire" class="map-image">
+            </div>
+            <p class="map-caption">
+                At its zenith, the Mongol Empire stretched from Eastern Europe to the Pacific Ocean, 
+                covering over <strong>24 million square kilometers</strong> — making it the largest 
+                contiguous land empire in human history. It connected civilizations, facilitated trade, 
+                and forever changed the course of world development.
+            </p>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements-section">
+        <div class="container">
+            <div class="achievements-grid fade-in">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/YuanEmperorAlbumKhubilaiPortrait.jpg/450px-YuanEmperorAlbumKhubilaiPortrait.jpg" alt="Mongol Khan portrait" class="statue-image">
+                <div>
+                    <h2>LEGENDARY ACHIEVEMENTS</h2>
+                    <ul class="achievements-list">
+                        <li class="achievement-item">Conquered more territory than any other ruler in history</li>
+                        <li class="achievement-item">Established the Silk Road, connecting East and West in unprecedented trade</li>
+                        <li class="achievement-item">Introduced religious tolerance across his vast empire</li>
+                        <li class="achievement-item">Created the first international postal system — the Yam</li>
+                        <li class="achievement-item">Implemented the written law code known as Yassa</li>
+                        <li class="achievement-item">Promoted literacy and meritocracy throughout the empire</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy Section -->
+    <section class="legacy-section">
+        <div class="container fade-in">
+            <h2>AN ETERNAL LEGACY</h2>
+            <img src="ke.jpg" alt="Genghis Khan 1206" class="monument-image">
+            <div class="legacy-text">
+                Genghis Khan's influence on world history is immeasurable. He revolutionized warfare, 
+                promoted unprecedented cultural exchange, and built an empire that connected civilizations 
+                across continents. Today, he remains Mongolia's greatest hero — a symbol of strength, 
+                unity, and the indomitable Mongol spirit. Modern genetic research suggests that approximately 
+                <strong>16 million men</strong> alive today carry his genetic lineage, making him one of the 
+                most successful biological ancestors in human history. His empire laid the groundwork for 
+                the modern world, facilitating the exchange of ideas, technologies, and cultures that would 
+                shape humanity's future.
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="quote-box fade-in">
+            <div class="quote-text">
+                "I am the punishment of God. If you had not committed great sins, 
+                God would not have sent a punishment like me upon you."
+            </div>
+            <div class="quote-author">— GENGHIS KHAN</div>
+        </div>
+    </section>
+
+    <script>
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
